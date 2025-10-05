@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyepq7nyorecd"]
+
+[ext_resource type="Script" uid="uid://cdydcghb5trli" path="res://01-hud/game_over.gd" id="1_25oam"]
+[ext_resource type="Texture2D" uid="uid://c67y4o1o2mbga" path="res://01-hud/game.png" id="2_25oam"]
+
+[node name="GameOver" type="Node2D"]
+script = ExtResource("1_25oam")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_25oam")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

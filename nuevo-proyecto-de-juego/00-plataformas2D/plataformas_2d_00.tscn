@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=4 uid="uid://c8r63687cxiq3"]
+
+[ext_resource type="Script" uid="uid://d2wxaa3uejjj" path="res://00-plataformas2D/lava.gd" id="2_big1g"]
+[ext_resource type="PackedScene" uid="uid://0tqkh3ekm1lw" path="res://00-plataformas2D/player.tscn" id="2_t3np1"]
+[ext_resource type="PackedScene" uid="uid://d34omct6es41w" path="res://00-plataformas2D/ladrillo01.tscn" id="3_big1g"]
+[ext_resource type="Texture2D" uid="uid://bhm6mxrejoqtp" path="res://00-plataformas2D/fondo_1280x720.jpg" id="4_n6tpf"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t3np1"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_big1g"]
+scenes/2/scene = ExtResource("3_big1g")
+
+[sub_resource type="TileSet" id="TileSet_n6tpf"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetScenesCollectionSource_big1g")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hb3xc"]
+size = Vector2(2697, 207)
+
+[node name="plataformas2D-00" type="Node2D"]
+metadata/_edit_vertical_guides_ = [-1262.0]
+metadata/_edit_horizontal_guides_ = [-559.0]
+
+[node name="plataformas" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="plataformas"]
+position = Vector2(-619.00006, -494)
+scale = Vector2(2.9945312, 1.9347224)
+texture = ExtResource("4_n6tpf")
+centered = false
+
+[node name="TileMapLayer" type="TileMapLayer" parent="plataformas"]
+material = SubResource("CanvasItemMaterial_t3np1")
+tile_map_data = PackedByteArray("AAACAAsAAQAAAAAAAgADAAsAAQAAAAAAAgAEAAsAAQAAAAAAAgAFAAsAAQAAAAAAAgAGAAsAAQAAAAAAAgAHAAsAAQAAAAAAAgAIAAsAAQAAAAAAAgAMAAsAAQAAAAAAAgANAAsAAQAAAAAAAgAOAAsAAQAAAAAAAgAPAAsAAQAAAAAAAgAQAAsAAQAAAAAAAgARAAsAAQAAAAAAAgASAAsAAQAAAAAAAgAUAAwAAQAAAAAAAgAVAAwAAQAAAAAAAgAUAAoAAQAAAAAAAgAUAAkAAQAAAAAAAgAVAAkAAQAAAAAAAgAVAAoAAQAAAAAAAgAWAAoAAQAAAAAAAgAWAAsAAQAAAAAAAgAYAAsAAQAAAAAAAgAYAAoAAQAAAAAAAgAZAAwAAQAAAAAAAgAbAAsAAQAAAAAAAgAgAAsAAQAAAAAAAgAhAAsAAQAAAAAAAgAlAAsAAQAAAAAAAgAmAAsAAQAAAAAAAgAoAAsAAQAAAAAAAgAVAAsAAQAAAAAAAgAUAAsAAQAAAAAAAgAWAAkAAQAAAAAAAgAYAAkAAQAAAAAAAgAYAAwAAQAAAAAAAgAaAAwAAQAAAAAAAgAaAAsAAQAAAAAAAgAfAAsAAQAAAAAAAgAlAAwAAQAAAAAAAgAmAAwAAQAAAAAAAgAoAAwAAQAAAAAAAgA=")
+tile_set = SubResource("TileSet_n6tpf")
+
+[node name="Player" parent="." instance=ExtResource("2_t3np1")]
+position = Vector2(74, -42)
+
+[node name="lava" type="Node2D" parent="."]
+visible = false
+script = ExtResource("2_big1g")
+
+[node name="ColorRect" type="ColorRect" parent="lava"]
+offset_top = 474.0
+offset_right = 2689.0
+offset_bottom = 1742.0
+color = Color(0.8849737, 0.12629303, 0, 1)
+
+[node name="Area2D" type="Area2D" parent="lava"]
+position = Vector2(0, 474)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lava/Area2D"]
+position = Vector2(1338.5, 93.5)
+shape = SubResource("RectangleShape2D_hb3xc")
+
+[connection signal="body_entered" from="lava/Area2D" to="lava" method="_on_area_2d_body_entered"]

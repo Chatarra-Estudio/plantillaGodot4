@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://0tqkh3ekm1lw"]
+
+[ext_resource type="Script" uid="uid://c2oxcp7sld8wi" path="res://00-plataformas2D/player.gd" id="1_2a4sp"]
+[ext_resource type="Texture2D" uid="uid://boapxc6t4bwlg" path="res://00-plataformas2D/Player_64x64.png" id="2_pxcy0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1nqg"]
+size = Vector2(54, 59)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_2a4sp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(27, 30.5)
+shape = SubResource("RectangleShape2D_o1nqg")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_right = 54.0
+offset_bottom = 60.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TextureButton" type="TextureButton" parent="."]
+offset_left = -600.0
+offset_top = -337.0
+offset_right = 600.0
+offset_bottom = 344.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_pxcy0")
+centered = false
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
